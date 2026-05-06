@@ -13,12 +13,19 @@ export default function CustomCursor() {
     const coarse = window.matchMedia("(pointer: coarse)").matches;
     const noHover = window.matchMedia("(hover: none)").matches;
     if (coarse || noHover) return;
-
     setEnabled(true);
     document.documentElement.setAttribute("data-custom-cursor", "");
+    return () => {
+      document.documentElement.removeAttribute("data-custom-cursor");
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!enabled) return;
+    const dot = dotRef.current;
+    if (!dot) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const dot = dotRef.current!;
     const target = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
     const current = { x: target.x, y: target.y };
     let scale = 1;
@@ -89,9 +96,8 @@ export default function CustomCursor() {
       window.removeEventListener("mouseout", onOut, true);
       window.removeEventListener("mousedown", onDown);
       window.removeEventListener("mouseup", onUp);
-      document.documentElement.removeAttribute("data-custom-cursor");
     };
-  }, []);
+  }, [enabled]);
 
   if (!enabled) return null;
 
