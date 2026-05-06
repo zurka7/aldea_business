@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* Explicit source globs — auto-detection can miss files when the project
+   path contains non-ASCII characters (this repo lives under "PROGRAMACIÓN"). */
+@source "../**/*.{ts,tsx,mdx}";
+@source "../../src/**/*.{ts,tsx,mdx}";
+
 /* ALDEA — Galician Landscape design tokens (Tailwind v4 @theme) */
 @theme {
   --color-stone: #1E1C18;

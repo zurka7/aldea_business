@@ -29,10 +29,7 @@ export default function LoadingScreen() {
 
     const ctx = gsap.context(() => {
       gsap.set(rootRef.current, { autoAlpha: 1 });
-      gsap.set(logoRef.current, {
-        autoAlpha: 0,
-        filter: "brightness(0) invert(1) blur(8px)",
-      });
+      gsap.set(logoRef.current, { autoAlpha: 0, scale: 0.96, y: 4 });
       gsap.set(fillRef.current, { scaleX: 0, transformOrigin: "left center" });
       gsap.set(labelRef.current, { autoAlpha: 0, y: 8 });
 
@@ -43,22 +40,27 @@ export default function LoadingScreen() {
 
       tl.to(logoRef.current, {
         autoAlpha: 1,
-        filter: "brightness(2.4) invert(1) blur(0px)",
-        duration: 0.6,
+        scale: 1,
+        y: 0,
+        duration: 0.7,
       })
-        .to(
-          logoRef.current,
-          {
-            filter: "brightness(0) invert(1) blur(0px)",
-            duration: 0.9,
-            ease: "power2.inOut",
-          },
-          ">-0.1",
-        )
-        .to(labelRef.current, { autoAlpha: 1, y: 0, duration: 0.4 }, "<+0.2")
+        .to(labelRef.current, { autoAlpha: 1, y: 0, duration: 0.4 }, "<+0.25")
         .to(
           fillRef.current,
           { scaleX: 1, duration: 1.6, ease: "power2.inOut" },
+          "<",
+        )
+        // Soft shake — subtle horizontal sway in original colors
+        .to(
+          logoRef.current,
+          {
+            keyframes: {
+              x: [0, -3, 3, -2, 2, -1, 0],
+              rotation: [0, -0.6, 0.6, -0.4, 0.4, -0.2, 0],
+            },
+            duration: 1.1,
+            ease: "sine.inOut",
+          },
           "<",
         )
         .to(
@@ -98,7 +100,6 @@ export default function LoadingScreen() {
           width={80}
           height={80}
           className="h-20 w-auto select-none"
-          style={{ filter: "brightness(0) invert(1)" }}
           draggable={false}
         />
 
