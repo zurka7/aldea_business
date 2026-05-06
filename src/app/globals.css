@@ -125,3 +125,10 @@
     color: var(--moss);
   }
 }
+
+/* Hide native cursor while the custom cursor component is mounted.
+   The attribute is only set on devices with fine pointer + hover. */
+html[data-custom-cursor],
+html[data-custom-cursor] * {
+  cursor: none !important;
+}
