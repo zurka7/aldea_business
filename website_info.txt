@@ -1,0 +1,85 @@
+# ALDEA — Website Project Brief
+
+## What is ALDEA
+
+ALDEA is a tech consulting company based in Galicia, Spain. We deliver AI, Blockchain, and custom technology solutions — but only after deeply understanding our client's business first.
+
+The name comes from Celtic villages (aldeas) in Galicia: communities with no closed doors or windows, where children were raised collectively and radical openness was the way of life. We bring that philosophy to technology.
+
+Tagline: "Rooted in Galicia. Open to All."
+Main claim: "Technology with open doors"
+Domain: aldea.tech
+Primary language: Spanish (with English version planned)
+
+## About ALDEA — The full story
+
+ALDEA was born from a simple question: why do technology companies sell solutions before understanding the problem?
+
+We saw an industry full of vendors pitching tools, platforms, and frameworks — but nobody was sitting down with CEOs and asking: what does your business actually need? What are your real pain points? Where is the gap between where you are and where you want to be?
+
+So we built ALDEA differently. Before we write a single line of code, we invest real time in understanding your business. We interview your leadership team. We research your market and your competitors. We produce a full strategic analysis — for free — because we believe the right solution can only come from deep understanding.
+
+We specialize in AI, Blockchain, and custom software development. Our team works with Python, JavaScript, Node.js, and modern cloud infrastructure. But technology is never the starting point — your business is.
+
+Our main focus is EdTech: building technology that makes education more open, accessible, and community-driven. This reflects our core belief: knowledge should flow freely, just like in the Celtic villages that inspired our name.
+
+We are based in Galicia, Spain, but we work with clients across the country and remotely worldwide. Whether you are a small business owner trying to automate your operations, or an institution looking to transform how you deliver education, ALDEA is your partner — honest, technical, and always on your side.
+
+## Industries & Experience (SME focus)
+
+- Education — EdTech platforms, learning management, AI tutors, credential verification
+- Public Administration — Digital transformation, citizen services, process automation
+- Politics — Campaign technology, data analysis, communication platforms
+- Retail — E-commerce automation, inventory AI, customer experience
+- Real Estate — Property management tools, market analysis, lead automation
+- Communication & Media — Content management, audience analytics, automated publishing
+- Marketing — Campaign automation, AI-driven analytics, CRM integration
+
+We understand that SME owners are not technologists. We translate complex technology into clear business value.
+
+## Logo
+
+File: /public/images/aldea-logo.png — use as <img>, do NOT recreate as SVG.
+Dark backgrounds: filter: brightness(0) invert(1)
+Light backgrounds: original colors.
+
+## Colors
+
+- Stone: #1E1C18 — Moss: #3D5A3E — Heather: #8B6F8E — Ocean: #3A6B7E
+- Ember: #C4734F (CTA ONLY) — Gold: #B8943E — Cream: #F5F2EB — White: #FDFCF9 — Fog: #D4CFC5
+
+## Typography
+
+- Display: Cormorant Garamond — Body: DM Sans — Mono: Space Mono
+
+## Business model (THE CORE MESSAGE)
+
+1. First contact → We meet you
+2. Strategic Interview (FREE) → Map business model, goals, pain points
+3. Deep Research (FREE) → Analyse market, benchmark competitors
+4. Strategic Paper (FREE) → Comprehensive analysis with roadmap
+5. Custom Proposal (PAID) → Tailored tech proposal, gradual paths
+6. Post-delivery → Follow-ups, improvements
+
+Steps 2-4 are FREE. That is the differentiator.
+
+## Services
+
+AI Agents & Chatbots · AI Workflows · Blockchain Solutions · Web & App Dev · Automations · Custom Solutions
+
+## Hero image
+
+File: /public/images/aldea-hero-village.png — must depict a GALICIAN/Celtic stone village, NOT a modern city.
+
+## Contact (footer)
+
+WhatsApp (primary) · hola@aldea.tech · LinkedIn
+NO YouTube, Instagram, or Twitter in v1.
+
+## Target
+
+CEOs/founders of Spanish SMEs. Non-technical decision makers. EdTech institutions.
+
+## Desired emotional response
+
+"They actually want to understand my business before selling me something. They feel human, warm, trustworthy."

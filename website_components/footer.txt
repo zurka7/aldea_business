@@ -1,0 +1,41 @@
+# Footer Component
+
+## Layout
+
+Dark background (var(--stone)). Two-part structure: main content + bottom bar.
+
+## Main content — 3 columns
+
+### Column 1 — Brand
+- ALDEA logo (img, inverted for dark bg)
+- One-line tagline: "Technology with open doors."
+- Location: "Galicia, España · Remote worldwide"
+
+### Column 2 — Navigate
+- Links to page sections: Proceso, Soluciones, Sectores, Nosotros, Contacto
+- Each link: 0.85rem, cream at 50% opacity, hover to full opacity
+
+### Column 3 — Contact
+- WhatsApp: link with WhatsApp icon (custom SVG, not FontAwesome) + phone number or "Escríbenos por WhatsApp"
+- Email: hola@aldea.tech with mail icon
+- LinkedIn: link with LinkedIn icon + "Síguenos en LinkedIn"
+
+## What NOT to include
+- YouTube, Instagram, Twitter/X — these come later
+- Copyright year (add in bottom bar instead)
+- Privacy policy link (add but keep minimal)
+
+## Bottom bar
+- Separated by 1px line at 6% cream opacity
+- Left: "© 2026 ALDEA. Todos los derechos reservados."
+- Right: "Política de Privacidad" link
+
+## Visual specs
+- Padding: 72px horizontal, 80px top, 28px bottom
+- Font sizes: links 0.85rem, labels 0.58rem (Space Mono, uppercase, 3px letter-spacing)
+- Column gap: 48-60px
+- Social icons: 20px × 20px, cream at 40% opacity, hover to 80%
+- Responsive: single column under 600px, 2 columns under 900px
+
+## Tone
+Minimal. Clean. Not cluttered. Three contact methods is enough — make them prominent and easy to tap on mobile.

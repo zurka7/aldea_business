@@ -1,0 +1,59 @@
+# Process Component — The Path
+
+## Concept
+
+A vertical flow of blocks showing ALDEA's process from first contact to delivery. Each block is a "chapter" of the journey. The first 3 are tagged FREE. The 4th has no tag (it's where paid engagement starts). The 5th is the ongoing relationship.
+
+This is NOT a pricing table. It's a story told in steps.
+
+## Layout
+
+Vertical sequence of blocks connected by a thin vertical line (1px, var(--fog)) running through the left side. Each block branches off this line, like stops on a path.
+
+## Blocks
+
+### Block 1 — Strategic Interview
+Tag: ✦ GRATUITO (green badge)
+Icon: Two people talking (custom SVG, moss color)
+Title: "Entrevista Estratégica"
+Description: "Nos sentamos con tu equipo directivo. Mapeamos tu modelo de negocio, operaciones, objetivos financieros y los puntos de dolor reales que la tecnología puede resolver."
+Duration indicator: "1-2 sesiones"
+
+### Block 2 — Deep Research
+Tag: ✦ GRATUITO (green badge)
+Icon: Magnifying glass with data lines (custom SVG, heather color)
+Title: "Investigación Profunda"
+Description: "Analizamos tus productos, servicios y posicionamiento. Hacemos benchmark de la tecnología, presencia digital y rendimiento de tu competencia."
+Duration indicator: "1-2 semanas"
+
+### Block 3 — Strategic Paper
+Tag: ✦ GRATUITO (green badge)
+Icon: Document with chart (custom SVG, ocean color)
+Title: "Informe Estratégico"
+Description: "Recibes un análisis completo con hallazgos, oportunidades y una hoja de ruta clara de cómo la tecnología transforma tu negocio."
+Duration indicator: "Entrega en 5-10 días"
+
+### Block 4 — Custom Proposal
+Tag: (none — this is where paid starts, but don't label it "paid")
+Icon: Blueprint with checkmarks (custom SVG, ember color)
+Title: "Propuesta Personalizada"
+Description: "Basándonos en el informe, diseñamos una propuesta tecnológica a medida — desde escenarios simples hasta complejos, con caminos de implementación graduales."
+Duration indicator: "Propuesta + negociación"
+
+### Block 5 — Ongoing Partnership
+Tag: (none)
+Icon: Two hands or circular arrows (custom SVG, gold color)
+Title: "Acompañamiento Continuo"
+Description: "Seguimiento post-entrega, mejoras iterativas y una relación a largo plazo. Tu éxito es nuestro éxito."
+Duration indicator: "Relación continua"
+
+## Visual specs
+
+- Blocks alternate slightly left-right of the vertical line for visual interest (not a straight column)
+- Free-tagged blocks have a subtle moss-tinted left border (3px)
+- Paid blocks have no colored border — neutral
+- Scroll reveal: each block fades in + slides from its side as the user reaches it
+- The connecting line draws itself progressively with scroll (GSAP drawSVG or stroke-dashoffset animation)
+- Background: var(--white) or var(--cream)
+
+## This section lives INSIDE the tablet container

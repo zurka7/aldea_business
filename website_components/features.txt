@@ -1,0 +1,37 @@
+# Features/Services Component — The Square
+
+## Concept
+
+The village plaza where all crafts and trades are displayed. Each service is an "artisan stall" in the square. This section lives INSIDE the tablet container.
+
+## Layout
+
+Grid of 6 service cards. On desktop: 3 columns with 1px gap (the gap IS the border). On mobile: single column. Rounded outer container (20px).
+
+## Cards
+
+Each card has:
+- Custom SVG icon (topic-specific, NOT from an icon library)
+- Title (Cormorant Garamond, 1.3rem, weight 600)
+- Description (DM Sans, 0.86rem, weight 300, stone-light)
+- "Explorar →" text that appears on hover (opacity 0 → 1, translateY 6px → 0)
+- Bottom border bar (3px) that animates scaleX 0 → 1 on hover, colored per service
+
+## Services
+
+1. AI Agents & Chatbots → moss border, brain icon with neural connections
+2. AI Workflows → moss border, pipeline nodes icon
+3. Blockchain Solutions → heather border, chain links icon
+4. Web & App Development → ocean border, browser with code brackets icon
+5. Automations → ember border, gear with lightning icon
+6. Custom Solutions → gold border, diamond/gem icon
+
+## Visual specs
+- Card background: var(--white), hover: var(--cream)
+- Padding: clamp(28px, 3.5vw, 48px)
+- Min-height: 300px
+- Icon size: 44px × 44px
+- Icon hover: translateY(-3px) scale(1.06), 0.5s ease-out-expo
+- Staggered entrance: y:50, opacity:0, stagger 0.08s, triggered at 82% viewport
+
+## Use Magic UI / 21st.dev components if available for card hover effects or border animations.

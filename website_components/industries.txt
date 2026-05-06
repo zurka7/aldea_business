@@ -1,0 +1,36 @@
+# Industries Component — Experience Sectors
+
+## Concept
+
+A visual display of the industries ALDEA has experience in. Positioned to build credibility — "we've worked in your world." Targets non-technical SME decision makers who need to see their sector represented.
+
+## Layout
+
+A horizontal strip or grid of industry cards/pills. Clean, minimal — not heavy corporate. Each industry has a small icon and label.
+
+## Industries (7 total)
+
+1. Educación — Icon: open book or graduation cap
+2. Administración Pública — Icon: classical building / columns
+3. Política — Icon: podium or ballot
+4. Retail — Icon: shopping bag or storefront
+5. Inmobiliario — Icon: house/building key
+6. Comunicación y Medios — Icon: broadcast/antenna signal
+7. Marketing — Icon: growth chart or megaphone
+
+## Visual specs
+
+- Each industry is a card or pill with icon + label
+- Icons: custom SVG, single color (var(--moss) or var(--stone-light) at 50% opacity), 1.2px stroke weight, matching the brand geometric style
+- Cards: white background, fog border, rounded corners (12px)
+- On hover: subtle lift, border changes to moss, icon gains full opacity
+- Layout: horizontal scroll on mobile, flex-wrap or grid (3-4 columns) on desktop
+- Staggered reveal animation on scroll entry
+- Section label: "Sectores" / mono uppercase
+- Title: "Experiencia donde importa" or "Conocemos tu sector"
+- Subtitle: "Trabajamos con PYMEs de sectores diversos. Entendemos que cada industria tiene sus propios desafíos — y sus propias oportunidades tecnológicas."
+
+## This section lives INSIDE the tablet container
+
+## Tone note
+This section speaks to a non-technical audience. No jargon. The message is: "we understand YOUR world, not just technology."

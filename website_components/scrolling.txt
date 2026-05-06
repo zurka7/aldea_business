@@ -1,0 +1,52 @@
+# Scrolling Component — Tablet Container Concept
+
+## Concept
+
+The scrolling component is NOT a standalone section. It is a WRAPPER that contains other sections.
+
+Think of it as a large tablet/device frame fixed in the center of the viewport. As the user scrolls, the CONTENT INSIDE the tablet changes — showing the next section of the website. The user feels like they're swiping through screens on a device, discovering each part of the village through a window.
+
+## Behavior
+
+1. A tablet/device mockup frame is pinned to the center of the viewport (GSAP ScrollTrigger pin).
+2. The frame has a subtle shadow, rounded corners (24px), and a thin border (1px fog color).
+3. Inside the frame, sections transition in and out as the user scrolls.
+4. Each "screen" inside the tablet contains one section: Process, Services, Industries, About, etc.
+5. Transitions between screens: vertical slide (content slides up, next slides in from below) — smooth, 0.6s, ease-out-expo.
+6. The tablet frame itself stays fixed — only the content inside moves.
+
+## Visual specs
+
+- Frame: max-width 900px, aspect ratio roughly 4:3 or 16:10
+- Background of frame interior: var(--white)
+- Frame border: 1px solid var(--fog)
+- Frame shadow: 0 40px 120px rgba(30, 28, 24, 0.1)
+- Corner radius: 24px outer, 20px inner
+- A subtle "notch" or camera dot at the top center of the frame (thin bar, 2px height, 60px width, fog color) to reinforce the device metaphor
+
+## Sections that live INSIDE the tablet
+
+1. Process (the 4-step free/paid flow)
+2. Services (the 6 solution cards)
+3. Industries (experience sectors)
+4. About / Company story
+
+## Sections that live OUTSIDE the tablet (full-bleed)
+
+- Hero (full viewport with image)
+- Philosophy/Gate (pinned text reveal)
+- Numbers/Community (dark strip)
+- CTA/Invitation (final call)
+- Footer
+
+## Mobile behavior
+
+On mobile (<768px), the tablet frame concept is disabled. Sections stack normally with standard scroll. The device metaphor only works on screens wide enough to show the frame with breathing room.
+
+## Technical notes
+
+- Use GSAP ScrollTrigger with pin and scrub for the tablet container
+- Each internal section change is triggered at specific scroll progress thresholds
+- Content inside the tablet should have its own internal padding (32-48px)
+- Ensure the tablet shadow doesn't clip — parent needs overflow: visible
+- Use Magic UI / 21st.dev components for the content inside each screen when available

@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+/* ALDEA — Galician Landscape design tokens (Tailwind v4 @theme) */
+@theme {
+  --color-stone: #1E1C18;
+  --color-moss: #3D5A3E;
+  --color-moss-light: #4A7A4C;
+  --color-moss-glow: #5B8F5D;
+  --color-heather: #8B6F8E;
+  --color-ocean: #3A6B7E;
+  --color-ember: #C4734F;
+  --color-ember-light: #D4845F;
+  --color-gold: #B8943E;
+  --color-cream: #F5F2EB;
+  --color-white: #FDFCF9;
+  --color-fog: #D4CFC5;
+
+  --font-display: var(--font-display), "Cormorant Garamond", serif;
+  --font-sans: var(--font-sans), "DM Sans", system-ui, sans-serif;
+  --font-mono: var(--font-mono), "Space Mono", monospace;
+}
+
+/* Mirror tokens as raw CSS custom properties for components that read them
+   outside Tailwind utilities (e.g. inline styles on shaders, GSAP). */
+:root {
+  --stone: #1E1C18;
+  --moss: #3D5A3E;
+  --moss-light: #4A7A4C;
+  --moss-glow: #5B8F5D;
+  --heather: #8B6F8E;
+  --ocean: #3A6B7E;
+  --ember: #C4734F;
+  --ember-light: #D4845F;
+  --gold: #B8943E;
+  --cream: #F5F2EB;
+  --white: #FDFCF9;
+  --fog: #D4CFC5;
+
+  --radius-pill: 100px;
+  --radius-card: 20px;
+  --radius-tablet: 24px;
+
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-firm: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--cream);
+    color: var(--stone);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.65;
+  }
+
+  ::selection {
+    background-color: var(--moss);
+    color: var(--cream);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: var(--stone);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+
+  h1 { font-size: clamp(3.2rem, 8vw, 7rem); font-weight: 600; }
+  h2 { font-size: clamp(2.2rem, 4vw, 3.6rem); font-weight: 600; }
+  h3 { font-size: clamp(1.3rem, 2vw, 1.5rem); font-weight: 500; }
+
+  /* Disable animations for users who prefer reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Section label: 32px line + Space Mono moss label */
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--moss);
+  }
+
+  .section-label::before {
+    content: "";
+    width: 32px;
+    height: 1px;
+    background: currentColor;
+    display: inline-block;
+  }
+
+  /* Italic + moss accent for words inside display headings */
+  .accent-italic {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--moss);
+  }
+}

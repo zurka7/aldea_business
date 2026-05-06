@@ -1,0 +1,52 @@
+# Navigation Menu Component
+
+## Concept
+
+Fixed navbar that transforms based on scroll position. Must feel invisible until needed.
+
+## Two states
+
+### State 1 — Over hero (transparent)
+- Background: fully transparent
+- Logo and links: cream/white color
+- Uses mix-blend-mode: difference so it adapts to any background
+- No border, no shadow
+- Padding: 24px vertical, 48px horizontal
+
+### State 2 — Scrolled (after 80px scroll)
+- Background: var(--cream) at 92% opacity
+- backdrop-filter: blur(24px)
+- Bottom border: 1px solid rgba(212, 207, 197, 0.5)
+- Logo and links: var(--stone) color
+- mix-blend-mode: normal (disable blend mode)
+- Reduced padding: 16px vertical
+- Transition: 0.5s ease
+
+## CRITICAL — No content overlap
+- The navbar must NOT visually collide with the content below it
+- First section after hero must have minimum 80px top-padding to clear the nav
+- The nav z-index: 200, content below is lower
+- On state 2 (scrolled), the frosted glass background must be opaque enough to clearly separate nav from content behind it
+
+## Layout
+- Left: ALDEA logo (img, 36px height)
+- Right: navigation links + CTA button
+
+## Links
+- Proceso · Soluciones · Sectores · Nosotros
+- CTA: "Hablemos" — pill shape (border-radius: 100px), 1px border
+  - Over hero: cream border at 30% opacity, hover fills to solid cream with stone text
+  - Scrolled: moss border, hover fills to moss with cream text
+
+## Link hover effect
+- Underline grows from left (::after pseudo, width 0 → 100%, 0.5s ease-out-expo)
+- CTA has no underline — fill effect instead
+
+## Mobile (<900px)
+- Hide text links
+- Show hamburger menu (3 lines, 24px wide, 2px stroke)
+- Mobile menu: full-screen overlay, dark background, centered links, large touch targets
+
+## Language toggle (future)
+- Small ES/EN/GL switcher near nav links, 0.68rem
+- Not critical for v1 — can be added later

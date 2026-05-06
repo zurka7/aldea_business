@@ -1,0 +1,63 @@
+# Hero Component — The Arrival
+
+## Concept
+
+The first thing the visitor sees. A cinematic, emotional moment. A stone path leading into a village at golden hour. The visitor feels invited to walk in. This is NOT a corporate hero with a tagline — it's the beginning of a journey.
+
+## Background image
+- File: /public/images/aldea-hero-village.png
+- MUST depict a Galician or Celtic stone village with: stone houses, green hills, a dirt/stone path, golden hour light
+- MUST NOT be London, a modern city, or a generic stock photo of the sea
+- Applied as <img> (not background-image) for performance with next/image
+- object-fit: cover, object-position: center 40%
+- Parallax zoom on scroll: scale from 1.1 to 1.25 (GSAP scrub)
+- Overlaid with gradient: transparent top → 70% dark at bottom
+
+## Content (left-aligned over the image)
+
+### Tagline (top)
+"Rooted in Galicia. Open to All."
+- Space Mono, 0.68rem, 3px letter-spacing, uppercase
+- Cream at 55% opacity
+- Fade in first
+
+### Headline
+"Technology with open doors"
+Split into 3 lines:
+Line 1: "Technology"
+Line 2: "with open"
+Line 3: "doors"
+- "open doors" in italic (Cormorant Garamond italic, weight 400)
+- Cormorant Garamond, clamp(3.2rem, 7.5vw, 7rem), weight 500
+- Line-by-line reveal: each line's inner span translates from Y 120% → 0, staggered 0.1s
+
+### Subtitle (deeper description for non-tech audience)
+"Somos una consultora tecnológica gallega que se toma el tiempo de entender tu negocio antes de proponer soluciones. Realizamos un análisis estratégico gratuito de tu empresa, tu mercado y tu competencia — para que cada decisión tecnológica tenga sentido para tu realidad."
+
+English version: "We are a Galician tech consultancy that takes the time to understand your business before proposing solutions. We deliver a free strategic analysis of your company, market, and competitors — so every technology decision makes sense for your reality."
+
+- DM Sans, clamp(0.95rem, 1.3vw, 1.12rem), weight 300
+- Cream at 70% opacity, line-height 1.75
+- max-width 520px
+- Fade in after headline
+
+### CTAs
+- Primary: "Análisis estratégico gratuito →" — ember pill button (border-radius: 100px), fill-from-bottom hover
+- Secondary: "Cómo trabajamos" — ghost button, cream border
+
+### Scroll indicator
+- Bottom center, "Scroll" label + animated vertical line
+- Subtle, fades in last
+
+## Full viewport height, pinned for scroll space (250vh total, 100vh visible)
+
+## Animations
+- Use GSAP timeline triggered after loader completes
+- Sequence: tagline → headline lines → subtitle → CTAs → scroll indicator
+- Hero content fades out with parallax (yPercent: -15, opacity: 0) as user scrolls past
+
+## Mobile
+- Reduce headline size via clamp
+- Stack CTAs vertically
+- Reduce subtitle max-width
+- Keep parallax zoom but reduce range
