@@ -105,7 +105,7 @@ export default function CustomCursor() {
     <div
       ref={dotRef}
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[200] h-5 w-5 rounded-full bg-cream opacity-0"
+      className="pointer-events-none fixed left-0 top-0 z-[300] h-5 w-5 rounded-full bg-cream opacity-0"
       style={{
         mixBlendMode: "difference",
         willChange: "transform, opacity",
