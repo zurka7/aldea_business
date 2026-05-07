@@ -53,11 +53,14 @@ export default function TabletContainer({ children, id }: Props) {
           }
         };
 
+        // Pin the entire section (mirrors Gate's pin model). pinSpacing
+        // wraps the whole <section>, so the next/prev sections cannot
+        // composite into the tablet's viewport.
         ScrollTrigger.create({
           trigger: wrapperRef.current,
           start: "top top",
           end: "+=" + N * 100 + "%",
-          pin: frameRef.current,
+          pin: wrapperRef.current,
           pinSpacing: true,
           anticipatePin: 1,
           onUpdate: (self) => {
@@ -77,19 +80,17 @@ export default function TabletContainer({ children, id }: Props) {
     <section
       ref={wrapperRef}
       id={id}
-      className="relative w-full bg-cream"
+      className="relative isolate w-full overflow-hidden bg-cream md:h-screen"
     >
-      <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-10 px-6 py-16 md:h-screen md:flex-row md:items-center md:justify-center md:gap-0 md:px-12 md:py-0">
-        {/* Mobile: stacked. Desktop: pinned tablet frame. */}
+      <div className="mx-auto flex h-full w-full max-w-[1200px] items-center justify-center px-6 py-16 md:px-12 md:py-0">
         <div
           ref={frameRef}
-          className="relative w-full md:max-w-[960px]"
+          className="relative w-full max-w-[960px]"
         >
           <div
             className={[
               "relative w-full",
-              // Desktop: tablet frame styling
-              "md:aspect-[4/3] md:max-h-[80vh] md:overflow-hidden md:rounded-[24px]",
+              "md:aspect-[4/3] md:max-h-[82vh] md:overflow-hidden md:rounded-[24px]",
               "md:border md:border-fog md:bg-white",
               "md:shadow-[0_40px_120px_rgba(30,28,24,0.1)]",
             ].join(" ")}
@@ -110,7 +111,6 @@ export default function TabletContainer({ children, id }: Props) {
                   className={[
                     "tablet-screen relative w-full",
                     "md:absolute md:inset-0 md:overflow-hidden",
-                    // Inner padding: spec says 32–48px
                     "p-6 md:p-10 lg:p-12",
                   ].join(" ")}
                   style={{ willChange: "transform" }}

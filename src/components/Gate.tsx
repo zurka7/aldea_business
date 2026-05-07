@@ -35,8 +35,10 @@ const TOKENS = tokenize(PARAGRAPH);
 export default function Gate() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const archRef = useRef<SVGPathElement | null>(null);
+  const archGroupRef = useRef<SVGSVGElement | null>(null);
   const labelRef = useRef<HTMLSpanElement | null>(null);
   const wordsRef = useRef<HTMLSpanElement[]>([]);
+  const contentRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -72,7 +74,33 @@ export default function Gate() {
         });
       }
 
-      // Pinned word-by-word reveal
+      // Pinned word-by-word reveal, then a clean exit so the section
+      // ends INSIDE its own pin — pin releases into empty cream and
+      // the next section enters without visual overlap.
+      const tl = gsap
+        .timeline()
+        .to(wordsRef.current, {
+          autoAlpha: 1,
+          y: 0,
+          filter: "blur(0px)",
+          stagger: 0.05,
+          duration: 0.5,
+          ease: "power2.out",
+        })
+        // Hold the completed manifesto so it lands before exiting
+        .to({}, { duration: 0.55 })
+        // Exit: fade entire section content out before pin release
+        .to(
+          [contentRef.current, archGroupRef.current],
+          {
+            autoAlpha: 0,
+            filter: "blur(4px)",
+            duration: 0.5,
+            ease: "power2.in",
+          },
+          ">",
+        );
+
       ScrollTrigger.create({
         trigger: sectionRef.current,
         start: "top top",
@@ -80,14 +108,7 @@ export default function Gate() {
         pin: true,
         pinSpacing: true,
         scrub: 0.6,
-        animation: gsap.timeline().to(wordsRef.current, {
-          autoAlpha: 1,
-          y: 0,
-          filter: "blur(0px)",
-          stagger: 0.05,
-          duration: 0.5,
-          ease: "power2.out",
-        }),
+        animation: tl,
       });
 
       // Section label fades in once at entry
@@ -114,6 +135,7 @@ export default function Gate() {
     >
       {/* Romanesque arch frame */}
       <svg
+        ref={archGroupRef}
         aria-hidden="true"
         viewBox="0 0 800 620"
         preserveAspectRatio="xMidYMid meet"
@@ -163,7 +185,10 @@ export default function Gate() {
         />
       </svg>
 
-      <div className="relative mx-auto flex h-full w-full max-w-[1100px] flex-col items-start justify-between px-12 pb-24 pt-36 max-[899px]:px-6 max-[899px]:pt-28">
+      <div
+        ref={contentRef}
+        className="relative mx-auto flex h-full w-full max-w-[1100px] flex-col items-start justify-between px-12 pb-24 pt-36 max-[899px]:px-6 max-[899px]:pt-28"
+      >
         <span ref={labelRef} className="section-label text-moss">
           II · La Puerta
         </span>
