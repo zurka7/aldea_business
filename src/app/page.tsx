@@ -4,6 +4,7 @@ import TabletContainer from "@/components/TabletContainer";
 import ProcessScreen from "@/components/ProcessScreen";
 import ServicesScreen from "@/components/ServicesScreen";
 import IndustriesScreen from "@/components/IndustriesScreen";
+import Community from "@/components/Community";
 
 export default function Home() {
   return (
@@ -15,6 +16,7 @@ export default function Home() {
         <ServicesScreen />
         <IndustriesScreen />
       </TabletContainer>
+      <Community />
     </main>
   );
 }
