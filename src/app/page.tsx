@@ -1,15 +1,9 @@
 import Hero from "@/components/Hero";
 import Gate from "@/components/Gate";
 import TabletContainer from "@/components/TabletContainer";
+import ProcessScreen from "@/components/ProcessScreen";
 
-const PLACEHOLDERS = [
-  {
-    id: "proceso",
-    roman: "III",
-    label: "El Camino",
-    title: "Proceso",
-    body: "Cinco paradas en el camino. Las tres primeras son gratuitas — porque sin entender, no hay solución.",
-  },
+const REMAINING_PLACEHOLDERS = [
   {
     id: "soluciones",
     roman: "IV",
@@ -32,7 +26,8 @@ export default function Home() {
       <Hero />
       <Gate />
       <TabletContainer id="aldea-tablet">
-        {PLACEHOLDERS.map((p) => (
+        <ProcessScreen />
+        {REMAINING_PLACEHOLDERS.map((p) => (
           <div
             key={p.id}
             id={p.id}

@@ -89,7 +89,7 @@ export default function TabletContainer({ children, id }: Props) {
             className={[
               "relative w-full",
               // Desktop: tablet frame styling
-              "md:aspect-[16/10] md:max-h-[78vh] md:overflow-hidden md:rounded-[24px]",
+              "md:aspect-[4/3] md:max-h-[80vh] md:overflow-hidden md:rounded-[24px]",
               "md:border md:border-fog md:bg-white",
               "md:shadow-[0_40px_120px_rgba(30,28,24,0.1)]",
             ].join(" ")}
