@@ -3,6 +3,7 @@ import { Cormorant_Garamond, DM_Sans, Space_Mono } from "next/font/google";
 import LoadingScreen from "@/components/LoadingScreen";
 import CustomCursor from "@/components/CustomCursor";
 import Navbar from "@/components/Navbar";
+import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
 
 const display = Cormorant_Garamond({
@@ -40,6 +41,7 @@ export default function RootLayout({
   return (
     <html lang="es" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body className="bg-cream text-stone antialiased">
+        <SmoothScroll />
         <LoadingScreen />
         <CustomCursor />
         <Navbar />

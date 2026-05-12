@@ -3,10 +3,10 @@
 import { useEffect, useState } from "react";
 
 const LINKS = [
-  { href: "#proceso", label: "Proceso" },
-  { href: "#soluciones", label: "Soluciones" },
-  { href: "#sectores", label: "Sectores" },
-  { href: "#nosotros", label: "Nosotros" },
+  { href: "#filosofia", label: "Filosofía" },
+  { href: "#aldea-tablet", label: "Proceso" },
+  { href: "#comunidad", label: "Comunidad" },
+  { href: "#invitacion", label: "Contacto" },
 ];
 
 const SCROLL_THRESHOLD = 80;
@@ -94,7 +94,7 @@ export default function Navbar() {
             </ul>
 
             <a
-              href="#contacto"
+              href="#invitacion"
               data-cursor="hover"
               className={[
                 "group relative inline-flex items-center overflow-hidden rounded-full border px-5 py-2 font-sans text-[0.86rem] font-medium transition-colors duration-300",
@@ -171,7 +171,7 @@ export default function Navbar() {
           ))}
         </ul>
         <a
-          href="#contacto"
+          href="#invitacion"
           onClick={() => setOpen(false)}
           data-cursor="hover"
           className="mt-4 inline-flex items-center rounded-full border border-cream/40 px-8 py-3 font-sans text-base text-cream transition-colors hover:bg-cream hover:text-stone"

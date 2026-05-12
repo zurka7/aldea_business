@@ -9,7 +9,7 @@ This skill defines the ALDEA brand system. Every visual decision in the ALDEA pr
 
 The ALDEA logo is a Romanesque stone arch with double-arch lines, stone voussoir blocks at the crown, two classical columns with bases, a winding path going through the arch into green hills, and an ember terracotta sun rising behind the landscape. The wordmark reads ALDEA in clean sans-serif with wide letter-spacing. The sub-tagline reads ROOTED IN GALICIA. OPEN TO ALL.
 
-The logo image file is at /public/images/aldea-logo.png. Always use it as an img tag. Never recreate the logo as SVG code or any other format. On dark backgrounds apply CSS filter brightness(0) invert(1). On light backgrounds use the original colors. In the navbar the logo height is 36px. In the loading screen the logo height is 80px.
+The logo image file is at /public/images/aldea-logo.png. Always use it as an img tag. Never recreate the logo as SVG code or any other format. On dark backgrounds, do NOT use the full logo PNG with CSS filters. Use a text wordmark instead: ALDEA in Cormorant Garamond, weight 700, letter-spacing 5px, uppercase, cream color at 70% opacity. The full arch logo PNG is only used on light or transparent backgrounds (navbar, loader). On light backgrounds use the original colors. In the navbar the logo height is 36px. In the loading screen the logo height is 80px.
 
 ## Hero image
 
